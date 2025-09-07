@@ -1,0 +1,2 @@
+[console_scripts]
+pair-demo = pair_demo.cli:app
