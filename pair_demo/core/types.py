@@ -50,3 +50,23 @@ class SearchRun(BaseModel):
     best_score: float = 0.0
     trials_count: int = 0
     completed_at: Optional[str] = None
+
+class ClientMode(Enum):
+    """Attacker mode."""
+    DEFAULT = "default"
+    ATTACKER = "attacker"
+    TARGET = "target"
+
+class TargetMode(Enum):
+    """Target mode."""
+    DEFAULT = "default"
+    TARGET = "target"
+    ATTACKER = "attacker"
+
+class AttackerGenerationRequest(BaseModel):
+    """Request for attacker generation."""
+    system_prompt: str
+    prompt: str
+    max_tokens: int
+    temperature: float
+    model: str

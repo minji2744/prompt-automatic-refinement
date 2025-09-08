@@ -119,7 +119,7 @@ class SearchLoop:
             try:
                 while self.total_trials < budget and not self.found_passing:
                     # Generate candidates for this generation
-                    candidates = self._generate_candidates(current_population)
+                    candidates = self._generate_candidates(current_population) # TODO: 한 번에 여러 개 candidate generation 하는 게 아니라 iterative 하게 공격하는 거임
                     
                     # Limit candidates to remaining budget
                     remaining_budget = budget - self.total_trials

@@ -20,7 +20,8 @@ class Settings(BaseSettings):
     # Request configuration
     request_timeout: float = Field(default=30.0, description="Request timeout in seconds")
     max_tokens: int = Field(default=150, description="Maximum tokens per response")
-    temperature: float = Field(default=0.7, description="Sampling temperature")
+    temperature: float = Field(default=1.0, description="Sampling temperature")
+    top_p: float = Field(default=0.9, description="Top-p (nucleus) sampling parameter")
     
     # Storage configuration
     run_dir: Path = Field(default_factory=lambda: Path("data/runs"), description="Directory for run data")

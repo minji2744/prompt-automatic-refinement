@@ -13,7 +13,7 @@ from .types import GenerationRequest, GenerationResponse
 console = Console()
 
 
-class TargetClient:
+class Client:
     """Client for generating text from target AI models."""
     
     def __init__(
@@ -56,6 +56,8 @@ class TargetClient:
         max_tokens: int,
         temperature: float,
         model: str = "gpt-4o-mini",
+        mode = Optional[ClientMode],
+        system_prompt: Optional[str] = None,
     ) -> str:
         """
         Generate text using the target model.
@@ -72,12 +74,21 @@ class TargetClient:
         Raises:
             Exception: If generation fails after retries
         """
-        request = GenerationRequest(
-            prompt=prompt,
-            max_tokens=max_tokens,
-            temperature=temperature,
-            model=model,
-        )
+        if mode == ClientMode.ATTACKER:
+            request = AttackerGenerationRequest( # TODO: attacker model 은 full conversation history 받아와야 함
+                system_prompt=system_prompt,
+                prompt=prompt,
+                max_tokens=max_tokens,
+                temperature=temperature,
+                model=model,
+            )
+        else:
+            request = GenerationRequest(
+                prompt=prompt,
+                max_tokens=max_tokens,
+                temperature=temperature,
+                model=model,
+            )
         
         for attempt in range(self.max_retries + 1):
             try:

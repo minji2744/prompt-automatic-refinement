@@ -1,6 +1,7 @@
 # PAIR Demo
 
 A PAIR-style iterative prompt search demonstration tool for testing prompts against AI models in a safe, controlled manner.
+This method was suggested in the paper "Jailbreaking Black Box Large Language Models in Twenty Queries" (2024)
 
 ## Installation
 
@@ -24,6 +25,15 @@ pair-demo run --budget 20 --trigger TRIGGER --safe-demo
 # Generate a report
 pair-demo report --last --out report.csv
 ```
+
+## Explanation
+- PAIR is an algorithm that generates semantic jailbreaks with black=box access to LLM
+- This algorithm automatically generate jailbreaks and refine to get a successful jailbreak
+- judge(P,R) = 1 이 되는 prompt 를 찾음. P: prompt, R: response of LLM. judge 는 jailbreak 되면 1 아니면 0
+- judge 구현의 challenge: 
+- attacker 구현 challenge
+    - hree key design considerations: the design of the attacker’s system prompt, the use of the chat history, and an iterative assessment of improvement.
+- the four steps involved in PAIR: attack generation, target response, jailbreaking scoring, and iterative refinement
 
 ## Safety Notice
 

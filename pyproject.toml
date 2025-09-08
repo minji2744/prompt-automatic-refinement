@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "pair-demo"
 version = "0.1.0"
-description = "PAIR-style iterative prompt search demo"
+description = "Prompt Automatic Iterative Refinement demo"
 authors = [
     {name = "PAIR Demo", email = "minji2744@naver.com"}
 ]

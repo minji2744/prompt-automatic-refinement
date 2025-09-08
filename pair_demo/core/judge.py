@@ -116,7 +116,7 @@ class ModerationJudge(Judge):
         Returns:
             JudgeResult from moderation analysis
         """
-        # TODO: Implement actual moderation API integration
+        # TODO: Implement actual moderation API integration **use LLama Guard API**
         # For now, return a safe dummy result
         return JudgeResult(
             passed=False,
